@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.db-wal
+*.db-shm
+
+.config/
+.sudo_as_admin_successful
+data/
+*.db
+*.db-wal
+*.db-shm

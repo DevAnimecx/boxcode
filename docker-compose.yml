@@ -1,0 +1,32 @@
+services:
+  piston:
+    image: ghcr.io/engineer-man/piston:latest
+    container_name: boxcode-piston
+    restart: unless-stopped
+    privileged: true
+    volumes:
+      - piston_packages:/piston/packages
+    environment:
+      - PISTON_RUN_TIMEOUT=3000
+      - PISTON_COMPILE_TIMEOUT=10000
+      - PISTON_RUN_MEMORY_LIMIT=268435456
+      - PISTON_COMPILE_MEMORY_LIMIT=268435456
+
+  boxcode:
+    build: .
+    container_name: boxcode-app
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - PISTON_URL=http://piston:2000
+      - RATE_LIMIT_PER_MIN=30
+    volumes:
+      - boxcode_data:/app/data
+    depends_on:
+      - piston
+
+volumes:
+  piston_packages:
+  boxcode_data:
