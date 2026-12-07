@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://getboxcode.vercel.app/sitemap.xml
