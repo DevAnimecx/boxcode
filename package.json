@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": "20.x"
+    "node": "26.x"
   },
   "description": "Box Code — The fastest, cleanest, mobile-first code editor for students.",
   "scripts": {
@@ -35,7 +35,7 @@
     "@lezer/highlight": "^1.2.1",
     "@noble/hashes": "^2.4.0",
     "@supabase/supabase-js": "^2.109.0",
-    "better-sqlite3": "^11.8.1",
+    "better-sqlite3": "^13.2.0",
     "codemirror": "^6.0.1",
     "dotenv": "^18.0.10",
     "hono": "^4.7.4",
