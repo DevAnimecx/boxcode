@@ -1908,16 +1908,20 @@ if (fs.existsSync(distDir)) {
   });
 }
 
-const port = Number(process.env.PORT || 3000);
-const server = serve(
-  {
-    fetch: app.fetch,
-    port,
-    hostname: '0.0.0.0',
-  },
-  (info) => {
-    console.log(`Box Code server listening on http://0.0.0.0:${info.port}`);
-  }
-);
+export { app };
 
-attachWebSockets(server as import('node:http').Server);
+if (!process.env.VERCEL) {
+  const port = Number(process.env.PORT || 3000);
+  const server = serve(
+    {
+      fetch: app.fetch,
+      port,
+      hostname: '0.0.0.0',
+    },
+    (info) => {
+      console.log(`Box Code server listening on http://0.0.0.0:${info.port}`);
+    }
+  );
+
+  attachWebSockets(server as import('node:http').Server);
+}
