@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": "20.x"
+  },
   "description": "Box Code — The fastest, cleanest, mobile-first code editor for students.",
   "scripts": {
     "dev": "vite",
